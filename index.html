@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Найди число</title>
+    <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+    <h2 class="heading">Найди число</h2>
+    <div class="find-numbers">
+        <div id="tutorialContainer" class="tutorial">
+            <div id="taskContainer" class="find-numbers__task">
+                <p class="task-text">Найдите указанное число:</p>
+                <p class="task-number">75</p>
+            </div>
+            <div class="find-numbers__items">
+                <div class="tutorial-number">
+                    <p class="number">75</p>
+                </div>
+                <div class="tutorial-number half-visible">
+                    <p class="number">1</p>
+                </div>
+                <div class="tutorial-number half-visible">
+                    <p class="number">35</p>
+                </div>
+                <div class="tutorial-number half-visible">
+                    <p class="number">54</p>
+                </div>
+                <div class="tutorial-number half-visible">
+                    <p class="number">885</p>
+                </div>
+                <div class="tutorial-number half-visible">
+                    <p class="number">40</p>
+                </div>
+            </div>
+            <div id="tutorialClick" class="tutorial-click"></div>
+        </div>
+        <div id="loadingContainer" class="loading" hidden>
+            
+        </div>
+        <div id="gameContainer"  hidden >
+
+            <div class="find-numbers-results">
+                <!-- Шапка -->
+                <div class="cell head">Время</div>
+                <div class="cell head">Уровень</div>
+                <div class="cell head">Очки</div>
+                <div class="cell head">Бонус</div>
+                <!-- Значения -->
+                <div class="cell" id="res-time">01:00</div>
+                <div class="cell" id="res-level">1</div>
+                <div class="cell" id="res-score">0</div>
+                <div class="cell bonus" id="res-bonus">
+                    <p id="bonus-dot" class="bonus-format_dot">⚫◯◯◯◯</p>
+                    <p id="bonus-text" class="bonus-format_number">x5</p>
+                </div>
+            </div>
+            <div class="find-numbers__task">
+                <p class="task-text">Найдите указанное число:</p>
+                <p id="taskNumber" class="task-number "></p>
+            </div>
+            <div id="gameContainerNumbers" class="find-numbers-inner">
+                
+                <!--<div class="find-numbers__items">
+                    <div class="card-number anim-tilt">
+                        <p class="number">54</p>
+                    </div>
+                    <div class="card-number anim-fade">
+                        <p class="number">54</p>
+                    </div>
+                    <div class="card-number anim-scale">
+                        <p class="number">54</p>
+                    </div>
+                </div>-->
+            </div>
+        </div>
+        
+        <div id="confirmContainer" class="confirm" hidden>
+            <!--<p  class="confirm-icon pulse-fade-once">✔</p>-->
+        </div>
+        
+        <div id="footerContainer" class="find-numbers-footer">
+            <p class="task-text">Нажмите на экран чтобы продолжить</p>
+        </div>
+    </div>
+
+
+    <script src="./script.js"></script>
+</body>
+</html>

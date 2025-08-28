@@ -1,0 +1,328 @@
+
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Nata+Sans:wght@100..900&display=swap');
+html {
+    --primary-color:#4db8ec;
+    --loading-color:#0000008c;
+    --font-color:#ffffff;
+    --font-color2:#000000;
+    --radius: 4px;
+    --true-color:#00ff00;
+    --false-color:#f70000;
+    
+    --number1-color:#4dec55;
+    --number2-color:#ec3d3d;
+    --number3-color:#f3766d;
+    --number4-color:#4ca2db;
+    --number5-color:#e283e2;
+    --number6-color:#ec4d8f;
+    --loading_ellipse-color:#ffffff83;
+
+
+    --swipe-duration: .65s;
+    --swipe-ease: cubic-bezier(.2,.8,.2,1);
+    --swipe-out-distance: -30%;
+    --swipe-in-distance: 30%;
+}
+
+[hidden] { display: none !important; }
+html, body{
+    margin: 0;
+   font-family: "Nata Sans", sans-serif;
+}
+
+body {
+    font-size: 20px;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    display: flex;
+    background-color: var(--primary-color);
+    color: var(--font-color);
+
+}
+.find-numbers{
+
+    max-width: 600px;
+    min-width: 600px;
+}
+.find-numbers-results{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    text-align: center;
+    max-width: 600px;     
+    margin: 0 auto 12px;   
+  }
+  .find-numbers-results .cell{
+    padding: 8px 12px;
+    background: rgba(255,255,255,.15);
+  }
+  
+  .find-numbers-results .head{
+    font-weight: 700;
+    background: rgba(255,255,255,.15);
+  }
+.find-numbers__task{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    border-radius: var(--radius);
+    background: var(--primary);
+    border: 2px solid transparent;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+.task-text{
+    margin:0;
+}
+.task-number{
+    margin:0;
+    text-align: right;
+    font-size: 54px;
+  }
+.card-number{
+
+  min-width: 0; max-width: none; width: auto;
+  padding: 16px 24px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius);
+  background: var(--card-bg, var(--primary-color));     
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  cursor: pointer;
+}
+
+.card-number:hover{
+
+    min-width: 0; max-width: none; width: auto;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius);
+    background: var(--card-bg, var(--primary-color));    
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.884);
+  }
+  .tutorial-number{
+
+    min-width: 0; max-width: none; width: auto;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius);
+    background: var(--card-bg, var(--primary-color));     
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    cursor: pointer;
+  }
+.find-numbers__items{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 4px;
+}
+.find-numbers__items:has(> .card-number:nth-child(7)){
+    grid-template-columns: repeat(4, 1fr);
+  }
+.find-numbers__items:has(> .card-number:nth-child(17)){
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+ .number{
+    display: flex;
+    align-items: center;      
+    justify-content: center;  
+    font-size: 34px;
+    margin: 0; 
+    text-align: center;       
+    width: 100%;              
+  }
+.not-visible{
+    opacity: 0%;
+}
+.bonus{
+    display: flex; align-items: center; justify-content: center;
+}
+.bonus-format_dot{
+    margin: 0; 
+    font-size: 12px;
+}
+.bonus-format_number{
+    margin: 0; 
+    font-size: 20px;
+}
+
+.half-visible{
+    opacity: 30%;
+}
+
+.cell{
+    color: var(--font-color2)
+}
+
+.tutorial .tutorial-number:first-child{
+    position: relative;     
+    overflow: visible;
+}
+  
+  .tutorial .tutorial-number:first-child::after{
+    content: "";
+    position: absolute;
+    transform: translate(20%, 120%) scale(2);
+    width: 100px;
+    height: 100px;
+  
+    background-image: url("./resources/cursor_1.svg");
+    background-repeat: no-repeat;   
+    background-position: center;    
+    background-size: contain;       
+  
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
+  }
+  .tutorial-click{
+    position: fixed;
+    inset: 0;                          
+    z-index: 4;
+  
+    display: flex;                         
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  
+  }
+  .loading-circle{
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(20vmin, 320px);
+    height: min(20vmin, 320px);
+    background: var(--loading_ellipse-color);
+    border-radius: 50%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+  }
+  .loading-number{
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(28px, 10vmin, 80px);
+    line-height: 1;
+    color: var(--font-color);
+    pointer-events: none;
+    user-select: none;
+  }
+  .find-numbers-footer{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%);
+    bottom: 8px;                   
+    width: 100%;                  
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    margin: 0;
+    padding: 0;
+    z-index: 10;                   
+    pointer-events: none;         
+    text-align: center;
+  }
+  .loading{
+    position: fixed;
+    inset: 0;                               
+    background: var(--loading-color);
+    z-index: 9999;
+  
+    display: flex;                         
+    align-items: center;
+    justify-content: center;
+  
+  }
+
+  .confirm{
+    position: fixed;
+    inset: 0;                       
+    background: transparent; 
+    z-index: 9999;
+  
+    display: flex;                         
+    align-items: center;
+    justify-content: center;       
+  
+  }
+  .confirm-icon{
+    margin: 0;
+    font-weight: 800;
+    pointer-events: auto;              
+    font-size: clamp(28px, 10vmin, 80px);
+    line-height: 1;
+    user-select: none;
+  }
+  .confirm-true-color{
+
+    color: var(--true-color);
+  }
+  .confirm-false-color{
+
+    color: var(--false-color);
+  }
+  /*АНИМАЦИИ*/
+  .card-number.anim-tilt .number{
+    display: inline-block;
+    transform-origin: center;
+    animation: number-tilt var(--anim-duration,0.4s)
+               ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes number-tilt{
+    from { transform: rotate(-25deg); }
+    to   { transform: rotate(25deg); }
+  }
+
+  .card-number.anim-fade{
+    animation: card-fade var(--anim-duration,0.3s)
+               ease-in-out infinite alternate;
+    will-change: opacity;
+  }
+  @keyframes card-fade{
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  .card-number.anim-scale{
+    transform-origin: center;
+    animation: card-scale var(--anim-duration,0.4s)
+               ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes card-scale{
+    from { transform: scale(1); }
+    to   { transform: scale(0.4); }
+  }
+
+
+@keyframes swipe-out-left   { to { transform: translateX(var(--swipe-out-distance)); opacity: 0; } }
+.swipe-out-left  { animation: swipe-out-left  var(--swipe-duration) var(--swipe-ease) both; }
+
+@keyframes swipe-in-left    { from { transform: translateX(var(--swipe-in-distance)); opacity: 0; } to { transform: none; opacity: 1; } }
+.swipe-in-left   { animation: swipe-in-left   var(--swipe-duration) var(--swipe-ease) both; }
+ 
+@keyframes pulse-fade{
+    0%   { transform: scale(1);                opacity: 1; }
+    70%  { transform: scale(1.4); opacity: .35; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  
+  .pulse-fade-once{
+    transform-origin: center;
+    animation: pulse-fade var(--pulse-dur, 0.5s) ease-out forwards;
+  }
